@@ -30,12 +30,17 @@ function run(ctx) {
     return;
   }
 
-  console.log('Project name has changed. Renaming .entitlements file.');
-
-  // if it does - rename it
   var oldEntitlementsFilePath = path.join(iosProjectFilePath, oldProjectName, 'Resources', oldProjectName + '.entitlements');
   var newEntitlementsFilePath = path.join(iosProjectFilePath, oldProjectName, 'Resources', newProjectName + '.entitlements');
 
+  // cordova-ios 8 always names the Xcode project "App" but does not create App.entitlements - do nothing
+  if (!fs.existsSync(oldEntitlementsFilePath)) {
+    return;
+  }
+
+  console.log('Project name has changed. Renaming .entitlements file.');
+
+  // if it does - rename it
   try {
     fs.renameSync(oldEntitlementsFilePath, newEntitlementsFilePath);
   } catch (err) {
